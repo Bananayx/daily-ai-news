@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>2026.12.07 - 每日AI晚报</title>
+  <style>
+    :root {
+      --background: #c5c9c9;
+      --foreground: #111111;
+      --card: #d8dada;
+      --card-foreground: #111111;
+      --primary: #111111;
+      --primary-foreground: #ffffff;
+      --muted-foreground: #888888;
+      --accent: #0040ff;
+      --accent-foreground: #ffffff;
+      --destructive: #d73333;
+      --destructive-foreground: #ffffff;
+      --border: #ffffff;
+      --chart-2: #386aff;
+      --chart-3: #6b90ff;
+      --ring: #000000;
+      --font-sans: Geist, ui-sans-serif, sans-serif, system-ui;
+      --font-mono: Geist Mono, ui-monospace, monospace;
+      --radius: 0px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--background);
+      color: var(--foreground);
+      line-height: 1.6;
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 50;
+      height: 56px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      box-shadow: 2px 2px 0px var(--foreground);
+    }
+
+    @media (min-width: 768px) {
+      nav {
+        height: 64px;
+      }
+    }
+
+    .nav-container {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .nav-container {
+        padding: 0;
+      }
+    }
+
+    .logo {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--primary-foreground);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 2px solid var(--accent);
+      padding-bottom: 2px;
+    }
+
+    .nav-back-btn {
+      display: none;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      color: var(--primary-foreground);
+      border: 1px solid var(--primary-foreground);
+      padding: 6px 14px;
+      text-decoration: none;
+    }
+
+    @media (min-width: 768px) {
+      .nav-back-btn {
+        display: inline-flex;
+      }
+    }
+
+    main {
+      padding-top: 56px;
+    }
+
+    @media (min-width: 768px) {
+      main {
+        padding-top: 64px;
+      }
+    }
+
+    .date-section {
+      padding: 48px 16px 32px;
+      max-width: 768px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .date-section {
+        padding: 64px 0 40px;
+      }
+    }
+
+    .date-section h1 {
+      font-family: var(--font-mono);
+      font-size: clamp(32px, 5vw, 56px);
+      font-weight: 700;
+      color: var(--foreground);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      word-break: keep-all;
+    }
+
+    .date-section p {
+      font-family: var(--font-mono);
+      font-size: 18px;
+      color: var(--muted-foreground);
+      margin-top: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .date-divider {
+      width: 64px;
+      height: 2px;
+      background: var(--accent);
+      margin-top: 16px;
+    }
+
+    .news-section {
+      padding: 0 16px 64px;
+      max-width: 768px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .news-section {
+        padding: 0 0 96px;
+      }
+    }
+
+    .news-card {
+      background: var(--card);
+      box-shadow: 2px 2px 0px var(--foreground);
+      border: 1px solid var(--border);
+      padding: 24px;
+      transition: transform 120ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .news-card:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0px var(--foreground);
+    }
+
+    .tag-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 8px;
+      border: 2px solid transparent;
+      line-height: 1.5;
+      letter-spacing: 0;
+      background: transparent;
+    }
+
+    .tag-industry {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .tag-research {
+      border-color: var(--chart-3);
+      color: var(--chart-3);
+    }
+
+    .tag-policy {
+      border-color: var(--destructive);
+      color: var(--destructive);
+    }
+
+    .tag-product {
+      border-color: #e08a00;
+      color: #e08a00;
+    }
+
+    .tag-funding {
+      border-color: var(--chart-2);
+      color: var(--chart-2);
+    }
+
+    .time-stamp {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--muted-foreground);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .news-card h2 {
+      font-family: var(--font-mono);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--foreground);
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+      word-break: keep-all;
+      text-wrap: balance;
+      margin-bottom: 12px;
+    }
+
+    .news-card p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--foreground);
+      max-width: 72ch;
+      margin-bottom: 12px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--muted-foreground);
+      text-decoration: none;
+      transition: color 150ms cubic-bezier(.2,.8,.2,1);
+    }
+
+    .source-link:hover {
+      color: var(--accent);
+    }
+
+    .trends-section {
+      padding: 0 16px 64px;
+      max-width: 768px;
+      margin: 0 auto;
+    }
+
+    @media (min-width: 768px) {
+      .trends-section {
+        padding: 0 0 96px;
+      }
+    }
+
+    .trends-section h2 {
+      font-family: var(--font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--foreground);
+      letter-spacing: -0.02em;
+      margin-bottom: 24px;
+    }
+
+    .trends-container {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .trends-container p {
+      color: var(--muted-foreground);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.8;
+    }
+
+    footer {
+      background: var(--card);
+      border-top: 1px solid var(--border);
+      padding: 16px;
+    }
+
+    .footer-container {
+      max-width: 768px;
+      margin: 0 auto;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+    }
+
+    @media (min-width: 768px) {
+      .footer-container {
+        padding: 0;
+      }
+    }
+
+    .footer-container span {
+      font-family: var(--font-sans);
+      font-size: 12px;
+      color: var(--muted-foreground);
+    }
+
+    .back-to-top {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      width: 40px;
+      height: 40px;
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border: none;
+      box-shadow: 2px 2px 0px var(--foreground);
+      font-size: 18px;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 200ms;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .back-to-top.show {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .back-to-top svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .news-card {
+        transition: none;
+      }
+      .source-link {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-container">
+      <a href="index.html" class="logo">每日AI晚报</a>
+      <a href="index.html" class="nav-back-btn">&larr; 回到首页</a>
+    </div>
+  </nav>
+
+  <main>
+    <section class="date-section">
+      <h1>2026.12.07</h1>
+      <p>星期一</p>
+      <div class="date-divider"></div>
+    </section>
+
+    <section class="news-section">
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-industry">🏢 行业动态</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>OpenAI、NVIDIA参投蓝色起源逾100亿美元融资 轨道数据中心Project Sunrise提速</h2>
+        <p>蓝色起源12月7日宣布完成超过100亿美元的首轮外部融资，估值超过1400亿美元，由Coatue与杰夫·贝索斯领投，Amazon、NVIDIA、OpenAI等参投。资金将用于提高New Glenn火箭发射频次，并推进TeraWave卫星互联网与Project Sunrise轨道数据中心系统的制造和部署。AI巨头集体入股，使这笔商业航天融资也成为算力基础设施事件：在地面数据中心面临土地、电力与审批约束之际，轨道算力正从概念走向重资本投入。</p>
+        <a href="https://www.blueorigin.com/news/blue-origin-raises-more-than-10-billion-in-series-a" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Blue Origin -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-funding">💰 融资动态</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>DatologyAI完成1亿美元B轮融资 估值达10亿美元晋升独角兽</h2>
+        <p>AI训练数据策展公司DatologyAI于12月7日宣布完成1亿美元B轮融资，估值达到10亿美元，由Bain Capital Ventures与NEA共同领投，Battery Ventures、HRT Ventures新进，Amplify Partners等老股东跟投。其软件在客户自己的云环境中筛选和生成训练数据，帮助企业构建可控的专有模型；新资金将用于扩充算力与团队，并拓展视频、音频和机器人数据业务。公司称不同项目可将训练算力需求降低10至150倍，这一数据尚属厂商口径，但融资本身显示数据效率正成为企业自建模型的重要投资方向。</p>
+        <a href="https://www.thestar.com.my/tech/tech-news/2026/12/07/ai-data-startup-datology-raises-100-million-at-1-billion-valuation" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Reuters / The Star -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-funding">💰 融资动态</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>开物纪完成近1亿美元Pre-A轮融资 AI4Materials加速走向产业化</h2>
+        <p>开物纪（Kairos Materials）12月7日宣布完成近1亿美元Pre-A轮融资，由北京市人工智能基金和北京市新材料产业基金领投，中关村科学城基金、临港科创等跟投，Monolith、光合创投、BV百度风投等老股东继续加注。资金将用于AI4Materials技术研发、AI原生科学仪器与专用装备建设，以及高价值材料研发和产业化；公司还与北京一轻控股设立合资公司，围绕半导体及先进制造关键材料开展联合研发。大额早期融资叠加产业方深度参与，表明AI for Science的竞争正从材料预测模型延伸至实验、工艺和中试放大的完整链条。</p>
+        <a href="https://www.techweb.com.cn/it/2026-12-07/2981146.shtml" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: TechWeb -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-research">🔬 学术研究</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>NeurIPS 2026最佳论文名单公布 Nemotron-Cascade、MSA等四项研究获奖</h2>
+        <p>12月7日公布的NeurIPS 2026主赛道最佳论文包括Scale-Sensitive Shattering、Nemotron-Cascade、Geometry-Aware Similarity Metrics（MSA）和ACORN。NVIDIA的Nemotron-Cascade采用按领域依次推进的级联强化学习，14B模型在LiveCodeBench v5、v6和Pro上超过其监督微调教师模型，并达到2025年IOI银牌水平，同时公开训练方案与数据配方；评测与数据集赛道最佳论文则由全球野生动物移动预测基准MoveBench获得。此次新闻是获奖名单揭晓，并非相关论文于今日首次发表。</p>
+        <a href="https://news.qq.com/rain/a/20261207A0B8K100" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: 机器之心 -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-product">🚀 产品发布</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>Advantest发布ACS Edge 4.0 以Grace Blackwell驱动半导体测试智能体</h2>
+        <p>半导体测试设备厂商Advantest于12月7日发布ACS Edge 4.0，将基于NVIDIA Grace Blackwell的AI推理直接部署到测试现场，支持实时数据摄取、异常检测、预测诊断、根因分析和良率优化。平台通过AI智能体编排模型选择与执行，公司称部分复杂测试流程的响应时间可由小时级缩短至分钟级；双节点架构提供自动故障转移与状态同步，紧凑型机身可贴近测试设备部署。该产品把边缘AI从一般工业监测推进到半导体量产测试的核心环节，也显示Grace Blackwell正在向数据中心之外的实时工业场景扩展。</p>
+        <a href="https://www.advantest.com/en/news/2026/20261207_02.html" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Advantest -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-funding">💰 融资动态</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>英国国防AI公司Arondite完成3000万美元A轮 主权AI项目进入实战部署</h2>
+        <p>Arondite于12月7日宣布完成3000万美元A轮融资，由HV领投，Schroders Capital、Paladin Capital及Index Ventures等参投。其AI原生任务编排平台Cobalt已在英国国防体系使用，可整合人员、机器、传感器与数据，并保留人类在关键任务决策中的判断；公司已获得多项数百万英镑级英国国防部合同，其中包括英国主权AI计划资助的首个国防项目。新资金将用于能力研发及向挪威等欧洲盟国扩张，反映欧洲主权AI投入正从基础设施建设延伸到可部署的国防软件。</p>
+        <a href="https://www.paladincapgroup.com/arondite-announces-30m-series-a-to-accelerate-deployment-of-ai-across-uk-and-allied-forces-in-europe/" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Paladin Capital Group -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-product">🚀 产品发布</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>Cognition与DeNA将Devin for Startups引入日本 最高支持6.5万美元</h2>
+        <p>Cognition AI Japan与DeNA于12月7日宣布合作，在日本推出Devin for Startups。符合条件的日本初创企业成立时间需在五年以内，获批后可获得1.5万美元Devin额度，以及按追加购买金额1:1配比、最高5万美元的资助，合计支持最高6.5万美元，且不限制团队席位。DeNA将分享其超过2000名员工、40多个团队使用Devin的部署经验，并提供启动会与实施支持。此次合作并非新模型发布，而是AI编码智能体通过本地大型企业渠道和补贴计划加速区域商业化。</p>
+        <a href="https://dena.com/intl/news/4767/" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: DeNA -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-research">🔬 学术研究</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>Cyber-RL验证器审计：输出格式可制造23.6个百分点能力差异</h2>
+        <p>12月7日发布于Preprints.org的未经同行评审研究，对网络安全强化学习环境与验证器进行了系统审计。研究追溯的5个公开代码仓库级Cyber-RL基准均继承同一OSS-Fuzz/ARVO数据源；在受控实验中，严格JSON与统一diff的输出形式造成88.9%对65.3%的表观通过率差异，另有36/40个通过初级验证的Authlib补丁被留出测试推翻。结果说明RLVR奖励可能把格式摩擦或测试覆盖缺口误当模型能力，安全智能体训练需要把验证器本身纳入审计；相关代码与离线复核脚本已公开。</p>
+        <a href="https://www.preprints.org/manuscript/202612.0618" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Preprints.org -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-product">🚀 产品发布</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>GIZIN FLEET开放抢先体验 多智能体桌面应用加入越权修改拦截</h2>
+        <p>GIZIN于12月7日向会员开放多智能体桌面应用FLEET的抢先体验，支持macOS与Windows，并可复用现有Claude Code或Codex订阅。用户把需求拆成带负责人、执行顺序和完成标准的任务卡后，多个AI角色协作执行；系统引入不同AI交叉复核、交付物与证据检查、停滞任务自动重启，并阻止超出批准范围的文件修改，涉及资金或公开发布时还要求人工确认。其产品重点不是增加智能体数量，而是把权限边界、可验证交付和关键动作审批做成默认工作流。</p>
+        <a href="https://www.gizin.co.jp/en/news/fleet-early-access-20261207" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: GIZIN -&gt;</a>
+      </article>
+
+      <article class="news-card">
+        <div class="tag-row">
+          <span class="tag tag-research">🔬 学术研究</span>
+          <span class="time-stamp">2026-12-07</span>
+        </div>
+        <h2>临床智能体监督能力路线图发布 提出“行动边界”与A-OSCE考核</h2>
+        <p>一篇12月7日发布于Preprints.org的未经同行评审文章，针对可开具检查、核对用药和更新病历的临床智能体，提出从“使用AI”转向“监督AI”的培训路线。框架定义4项能力与5种监督行为，并用“行动边界”限制系统可独立执行的范围；A-OSCE考核要求学习者先独立判断，再评估可能出错的AI建议，以是否适当依赖评分，不安全的最终方案直接判为失败。该路线尚需教学验证，但为医疗AI治理提供了可操作的监督能力与考核设计，而非停留于原则性“人类在环”。</p>
+        <a href="https://www.preprints.org/manuscript/202612.0612" target="_blank" rel="noopener noreferrer" class="source-link">信息来源: Preprints.org -&gt;</a>
+      </article>
+    </section>
+
+    <section class="trends-section">
+      <h2>今日趋势点评</h2>
+      <div class="trends-container">
+        <p>今日资本主线从模型公司进一步外溢到数据效率、AI for Science与轨道算力，蓝色起源、DatologyAI和开物纪的融资说明产业正在为下一阶段智能扩张补足基础要素。产品侧则更强调进入真实生产流程：Advantest把智能体放到半导体测试现场，Devin与FLEET分别通过渠道补贴和权限治理降低采用门槛。研究端的NeurIPS获奖成果与Cyber-RL审计形成对照，一边展示级联强化学习的能力上限，一边提醒行业验证器、行动边界与人类监督仍决定系统能否可靠落地。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <span><a href="https://bananayx.qzz.io" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">&copy; 2026 Banana Y.X.</a></span>
+      <span>内容由AI生成，请谨慎甄别。</span>
+    </div>
+  </footer>
+
+  <button class="back-to-top" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M18 15l-6-6-6 6"/>
+    </svg>
+  </button>
+
+  <script>
+    const backToTopBtn = document.querySelector('.back-to-top');
+
+    function toggleBackToTop() {
+      if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+      } else {
+        backToTopBtn.classList.remove('show');
+      }
+    }
+
+    backToTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', toggleBackToTop, { passive: true });
+  </script>
+</body>
+</html>
